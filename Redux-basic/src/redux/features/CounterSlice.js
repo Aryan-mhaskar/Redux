@@ -11,9 +11,15 @@ export const CounterSlice = createSlice({
         },
         decrement: (state)=>{
             state.value -= 1
+        },
+        incrementByAmount:(state,actions)=>{
+            state.value += actions.payload
+        },
+        reset:(state)=>{
+            state.value = 0
         }
     }
 })
 
-export const {increment,decrement} = CounterSlice.actions
+export const {increment,decrement,incrementByAmount,reset} = CounterSlice.actions
 export default CounterSlice.reducer
