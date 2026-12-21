@@ -1,4 +1,4 @@
-import { fetchPhotos, fetchVideos } from "./api/MediaApi"
+import { fetchGIF, fetchPhotos, fetchVideos } from "./api/MediaApi"
 
 const App = () => {
   async function getPhotos() {
@@ -15,10 +15,16 @@ const App = () => {
         console.log("Videos:", data.hits)
     }
 
+  async function getGIF() {
+        const data = await fetchGIF("nature")
+        console.log("GIFS : ", data.data)
+    }
+
   return (
     <div>
       <button onClick={getPhotos}>Get Photos</button>
       <button onClick={getVideos}>Get Videos</button>
+      <button onClick={getGIF}>Get GIFS</button>
     </div>
   )
 }
