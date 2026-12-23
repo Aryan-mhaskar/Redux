@@ -10,7 +10,7 @@ export async function fetchPhotos(query,page=1,per_page=20) {
         headers: {Authorization:`Client-ID ${UNSPLASH_KEY}`}
         }
     )
-    console.log(res);
+    
     return res.data
 }
 
@@ -20,7 +20,7 @@ export async function fetchVideos(query,page=0,per_page=20) {
         headers: {'x-api-key': COVERR_KEY}
         }
     )
-    console.log(res);
+   
     return res.data
 }
 
@@ -30,6 +30,6 @@ export async function fetchGIF(query,limit=20) {
         
         }
     )
-    console.log(res);
+    
     return res.data
 }

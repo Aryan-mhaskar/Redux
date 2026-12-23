@@ -9,7 +9,8 @@ const SearchBar = () => {
 
     function submitHandler(e) {
         e.preventDefault()
-        dispatch(setQuery)
+        dispatch(setQuery(text.trim()))
+        setText('')
     }
 
     
@@ -30,7 +31,8 @@ const SearchBar = () => {
                     }}
                     placeholder='Search Anything...' />
 
-                <button className=''>
+                <button className=''
+                type='submit'>
                     Search
                 </button>
             </form>

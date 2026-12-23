@@ -4,7 +4,7 @@ const SearchSlice = createSlice({
     name: "Search",
     initialState:{
         query:'',
-        activeTab:'photos',
+        activeTab:'Photos',
         results:[],
         loading:false,
         error:null

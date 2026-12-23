@@ -20,6 +20,7 @@ const Tabs = () => {
                     </button>
                 )
             })}
+            
         </div>
     )
 }
