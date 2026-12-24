@@ -1,5 +1,11 @@
 
 const ResultCard = ({ item }) => {
+    const SavetoItem = (item) => {
+        const Olddata = JSON.parse(localStorage.getItem('Collection')) || []
+        const Newdata = [...Olddata,item]
+        localStorage.setItem('Collection',JSON.stringify(Newdata))
+
+    }
     return (
         <div className="group relative overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-xl transition-all duration-300">
 
@@ -50,6 +56,9 @@ const ResultCard = ({ item }) => {
                     </a>
 
                     <button
+                        onClick={()=>{
+                            SavetoItem(item)
+                        }}
                         className="flex-1 text-center px-3 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 active:scale-90"
                     >
                         Save
