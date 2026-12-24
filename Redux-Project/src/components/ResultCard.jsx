@@ -1,10 +1,13 @@
+import { useDispatch } from "react-redux"
+import { addCollection, addedToast } from "../features/CollectionSlice"
 
 const ResultCard = ({ item }) => {
-    const SavetoItem = (item) => {
-        const Olddata = JSON.parse(localStorage.getItem('Collection')) || []
-        const Newdata = [...Olddata,item]
-        localStorage.setItem('Collection',JSON.stringify(Newdata))
 
+    const dispatch = useDispatch()
+
+    const SavetoItem = (item) => {
+        dispatch(addCollection(item))
+        dispatch(addedToast())
     }
     return (
         <div className="group relative overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-xl transition-all duration-300">
@@ -22,7 +25,7 @@ const ResultCard = ({ item }) => {
                 <video
                     src={item.src}
                     poster={item.thumbnail}
-                    controls
+                    controls 
                     className="w-full h-64 object-cover"
                 />
             )}

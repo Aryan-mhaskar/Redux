@@ -18,7 +18,7 @@ const ResultGrid = () => {
 
             let data = []
 
-            if (activeTab === 'photos') {
+            if (activeTab === 'photos')  {
                 let res = await fetchPhotos(query)
                 
                 data = res.results.map((items) => ({

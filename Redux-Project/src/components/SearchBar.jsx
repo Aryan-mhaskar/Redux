@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { setQuery } from '../features/SearchSlice'
+import { setActiveTab, setQuery } from '../features/SearchSlice'
 
 const SearchBar = () => {
     const [text, setText] = useState('')
@@ -11,6 +11,8 @@ const SearchBar = () => {
         e.preventDefault()
 
         if (!text.trim()) return
+        
+        dispatch(setActiveTab('photos'))
 
         dispatch(setQuery(text.trim()))
         setText('')
