@@ -1,5 +1,14 @@
+import { useDispatch } from "react-redux"
+import { removeCollection, removeToast } from "../features/CollectionSlice"
 
 const CollectionCard = ({ item }) => {
+    let dispatch = useDispatch()
+
+    const removeCard = () => {
+        dispatch(removeCollection(item.id))
+        dispatch(removeToast())
+    }
+
     return (
         <div className="group relative overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
 
@@ -53,7 +62,7 @@ const CollectionCard = ({ item }) => {
 
                     <button
                         onClick={() => {
-                            console.log('removed')
+                            removeCard(item)
                         }}
                         className="flex-1 px-3 py-2 text-sm font-semibold text-white bg-red-500 rounded-lg hover:bg-red-600 active:scale-95 transition"
                     >

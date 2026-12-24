@@ -17,8 +17,8 @@ const CollectionSlice = createSlice({
             }
         },
         removeCollection: (state, actions) => {
-            state.item.filter(
-                item => item.id !== actions.payload
+            state.item=state.item.filter(
+                (item) => item.id !== actions.payload
             )
             localStorage.setItem('Collection', JSON.stringify(state.item))
         },
