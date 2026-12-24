@@ -1,13 +1,13 @@
 import { useDispatch, useSelector } from "react-redux"
 import { fetchGIF, fetchPhotos, fetchVideos } from "../api/MediaApi"
 import { useEffect } from "react"
-import { seterror, setresults, setloading } from "../features/SearchSlice"
+import { seterror, setresults, setloading, setPage } from "../features/SearchSlice"
 import ResultCard from "./ResultCard"
 
 const ResultGrid = () => {
     const dispatch = useDispatch()
 
-    const { query, activeTab, results, loading, error } =
+    const { query, activeTab, results, loading, error, page } =
         useSelector((store) => store.search)
 
     const getData = async () => {
@@ -19,20 +19,20 @@ const ResultGrid = () => {
             let data = []
 
             if (activeTab === 'photos')  {
-                let res = await fetchPhotos(query)
+                let res = await fetchPhotos(query,page,20)
                 
                 data = res.results.map((items) => ({
                     id: items.id,
                     type: 'photo',
                     title: items.alt_description,
                     thumbnail: items.urls.small,
-                    src: items.urls.full,
+                    src: items.urls.regular,
                     url:items.links.html
                 }))
             }
 
             if (activeTab === 'Videos') {
-                let res = await fetchVideos(query)
+                let res = await fetchVideos(query, page - 1, 20)
                 
                 data = res.hits.map((items) => ({
                     id: items.id,
@@ -45,7 +45,7 @@ const ResultGrid = () => {
             }
 
             if (activeTab === 'GIFS') {
-                let res = await fetchGIF(query)
+                let res = await fetchGIF(query, (page - 1) * 20, 20)
                 console.log(res.data);
                 data = res.data.map((items) => ({
                     id: items.id,
@@ -72,7 +72,18 @@ const ResultGrid = () => {
 
     useEffect(() => {
         getData()
-    }, [query, activeTab])
+    }, [query, activeTab, page])
+
+    const handleNext = () => {
+        dispatch(setPage(page + 1))
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+     const handlePrevious = () => {
+        if (page > 1) {
+            dispatch(setPage(page - 1))
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+    }
 
     if (loading) {
         return (
@@ -114,6 +125,34 @@ const ResultGrid = () => {
                     ))}
                 </div>
             )}
+            
+            {/* Pagination Buttons */}
+            {results.length > 0 && (
+                <div className="flex justify-center items-center gap-5 mt-12">
+
+                    <button
+                        onClick={handlePrevious}
+                        disabled={page === 1}
+                        className="px-6 py-3 rounded-xl font-semibold text-sm bg-white text-gray-700 border border-gray-200 shadow-sm hover:bg-gray-100 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                        ← Previous
+                    </button>
+
+                    <span className="font-semibold text-gray-700">
+                        Page {page}
+                    </span>
+
+                    <button
+                        onClick={handleNext}
+                        disabled={results.length < 20}
+                        className="px-6 py-3 rounded-xl font-semibold text-sm bg-linear-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                        Next →
+                    </button>
+
+                </div>
+            )}
+
 
         </div>
     )

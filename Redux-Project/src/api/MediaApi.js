@@ -23,9 +23,9 @@ export async function fetchVideos(query, page = 0, per_page = 20) {
     return res.data
 }
 
-export async function fetchGIF(query, limit = 20) {
+export async function fetchGIF(query, offset = 0, limit = 20) {
     const res = await axios.get(`https://api.giphy.com/v1/gifs/search`, {
-        params: { q: query, api_key: GIPHY_KEY, limit },
+        params: { q: query, offset, api_key: GIPHY_KEY, limit },
     }
     )
     return res.data
